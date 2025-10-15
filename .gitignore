@@ -1,0 +1,12 @@
+# 忽略 node_modules 文件夹
+node_modules/
+
+# 可选：添加其他常见的 Node.js 项目忽略项
+.DS_Store        # Mac 系统的隐藏文件
+.env             # 环境变量文件
+.env.local
+npm-debug.log*   # npm 错误日志
+yarn-debug.log*
+yarn-error.log*
+dist/            # 构建输出目录（如果有）
+build/

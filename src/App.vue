@@ -1,10 +1,31 @@
 <script setup>
+import {useCounterStore} from '@/stores/counter'
+import { onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
 
+const counterStore = useCounterStore()
+
+// 解构赋值，但是要注意，这个只能解构出响应式的数据，不能解构出方法
+const { count, doubleCount } = storeToRefs(counterStore)
+console.log(counterStore)
+onMounted(()=>{
+  counterStore.getList()
+})
 </script>
 
 <template>
   <!-- 一级路由出口组件 -->
-  <RouterView />
+  <!-- <RouterView /> -->
+   <button @click="counterStore.increment">
+    {{ count }}
+   </button>
+   {{ doubleCount }}
+   <ul>
+    <li v-for="item in counterStore.list" :key="item.id">
+      {{ item.name }}
+    </li>
+   </ul>
+
 </template>
 
 <style scoped lang="scss">
